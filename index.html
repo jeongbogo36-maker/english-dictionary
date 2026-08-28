@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Dictionary</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📖 English Dictionary</h1>
+      <p class="subtitle">단어를 검색하면 뜻, 한글 발음, 원어민 발음을 들을 수 있어요</p>
+    </header>
+
+    <main>
+      <div class="search-box">
+        <input
+          type="text"
+          id="wordInput"
+          placeholder="영어 단어를 입력하세요 (예: apple, beautiful)"
+          autocomplete="off"
+        />
+        <button id="searchBtn">🔍 검색</button>
+      </div>
+
+      <div id="result" class="result hidden">
+        <div class="word-header">
+          <span id="wordText" class="word-title"></span>
+          <span id="phoneticText" class="phonetic"></span>
+        </div>
+
+        <div id="meaningBox" class="meaning-box"></div>
+
+        <div class="audio-section">
+          <span class="audio-label">🔊 원어민 발음 듣기</span>
+          <audio id="audioPlayer" controls></audio>
+          <div id="audioStatus" class="audio-status"></div>
+        </div>
+      </div>
+
+      <div id="errorBox" class="error hidden"></div>
+
+      <section id="historySection" class="history-section hidden">
+        <h2>📚 최근 검색 기록</h2>
+        <ul id="historyList" class="history-list"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>OpenAI API 기반 영어 사전 | GitHub + Netlify 배포</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
